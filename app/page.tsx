@@ -134,6 +134,26 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── RESEARCH HIGHLIGHT ── */}
+      <section className="research-highlight" aria-labelledby="research-highlight-title">
+        <div className="research-highlight-inner">
+          <div className="research-highlight-copy">
+            <p className="research-highlight-label">RESEARCH HIGHLIGHT / HCII 2026</p>
+            <h2 id="research-highlight-title">
+              那須のSNS観光研究「Save → Plan → Impulse」
+            </h2>
+            <p>
+              Instagramは「保存」、YouTubeは「計画」、TikTokは「衝動」。
+              60日間・468本の動画観測から、SNSが観光意思決定に果たす異なる役割を研究しました。
+            </p>
+            <small>From Local Practice to International Research.</small>
+          </div>
+          <Link href="/research/hcii2026" className="btn-secondary research-highlight-link">
+            研究成果を見る →
+          </Link>
+        </div>
+      </section>
+
       {/* ── MANIFESTO BAND ── */}
       <div className="manifesto-band">
         <div className="manifesto-band-inner">
