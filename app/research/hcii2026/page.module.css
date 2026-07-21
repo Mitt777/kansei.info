@@ -93,6 +93,28 @@
 .contactGrid aside { padding: 28px; border: 1px solid rgba(255,255,255,.16); }
 .contactGrid aside small, .contactGrid aside a:not(.contactButton) { display: block; }
 .contactButton { display: inline-flex; margin-top: 18px; padding: 12px 20px; background: var(--color-gold); color: var(--color-bg-dark); font-size: 13px; font-weight: 500; }
+.enPage { --accent: var(--color-en); }
+.enHero h1 { font-family: var(--font-serif); font-size: clamp(2.35rem, 5vw, 4.5rem); line-height: 1.12; }
+.enPhilosophy { margin-bottom: 14px; color: var(--color-text-sub); font-family: var(--font-serif); font-size: 17px; font-style: italic; }
+.enModel { margin: -8px 0 20px; color: var(--accent); font: 500 clamp(20px, 2.6vw, 29px) var(--font-mono); letter-spacing: -.04em; }
+.enHeroSummary { max-width: 650px; margin-bottom: 20px; color: var(--color-text); font-size: clamp(17px, 2vw, 21px); line-height: 1.75; }
+.enSummaryCard { padding: 32px; border: 1px solid var(--color-border); border-top: 3px solid var(--accent); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: 0 20px 54px rgba(26,26,46,.08); }
+.enSummaryCard span, .enHeading > p { color: var(--accent); font: 10px var(--font-mono); letter-spacing: .2em; }
+.enSummaryCard p { margin: 24px 0 18px; color: var(--color-text); font-family: var(--font-serif); font-size: 21px; line-height: 1.65; }
+.enSummaryCard small { color: var(--color-text-sub); font-size: 12px; line-height: 1.8; }
+.enHeading { margin-bottom: 28px; }
+.enHeading > p { margin-bottom: 14px; }
+.enHeading h2 { max-width: 820px; font-family: var(--font-serif); font-size: clamp(1.8rem, 3.7vw, 3rem); font-weight: 300; line-height: 1.3; }
+.enTwoColumns { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.enTwoColumns p { color: var(--color-text-sub); font-size: 16px; line-height: 1.95; }
+.enDataGrid { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid rgba(255,255,255,.14); }
+.enDataGrid div { padding: 28px 20px; border-right: 1px solid rgba(255,255,255,.14); }
+.enDataGrid div:last-child { border: 0; }
+.enDataGrid span { display: block; min-height: 38px; color: rgba(255,255,255,.56); font: 10px var(--font-mono); letter-spacing: .08em; }
+.enDataGrid strong { display: block; margin-top: 18px; color: white; font: 500 clamp(17px, 2vw, 24px) var(--font-mono); line-height: 1.45; }
+.enFooter { max-width: var(--max-width); margin: 0 auto; padding: 64px 24px 0; color: var(--color-text-sub); font-size: 13px; line-height: 1.9; }
+.enFooter span { display: block; margin-top: 18px; color: var(--color-text-muted); font: 9px var(--font-mono); letter-spacing: .16em; }
+.enFooter a { color: var(--accent); font-family: var(--font-mono); }
 
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; gap: 36px; }
@@ -109,6 +131,9 @@
   .heroPanel { grid-template-columns: 1fr; }
   .section { padding-top: 64px; padding-bottom: 64px; }
   .publication, .twoColumns, .linkGrid, .profile, .contactGrid { grid-template-columns: 1fr; gap: 32px; }
+  .enTwoColumns { grid-template-columns: 1fr; gap: 20px; }
+  .enDataGrid { grid-template-columns: 1fr 1fr; }
+  .enDataGrid div { border-bottom: 1px solid rgba(255,255,255,.14); }
   .publication .wide { grid-column: auto; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stats div { padding: 20px 16px; }
@@ -121,4 +146,6 @@
   .heroSummary { font-size: 16px; }
   .stats { grid-template-columns: 1fr; }
   .stats div { border-right: 0; }
+  .enDataGrid { grid-template-columns: 1fr; }
+  .enDataGrid div { border-right: 0; }
 }

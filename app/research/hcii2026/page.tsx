@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import LanguageSwitch from '@/components/LanguageSwitch'
+import EnglishSummary from './EnglishSummary'
 import styles from './page.module.css'
 import {
   MEDIA_EMAIL,
@@ -61,7 +63,9 @@ export default function Hcii2026Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <article className={styles.page}>
+      <LanguageSwitch />
+      <div className="lang-ja" lang="ja">
+        <article className={styles.page}>
         <nav className={styles.breadcrumb} aria-label="パンくずリスト">
           <Link href="/">kansei.info</Link><span>›</span><Link href="/research">Research</Link><span>›</span><span>HCII 2026</span>
         </nav>
@@ -196,7 +200,11 @@ export default function Hcii2026Page() {
           <SectionHeading label="MEDIA & CONTACT">取材・講演・共同研究について</SectionHeading>
           <div className={styles.contactGrid}><div><p>本研究、HCII 2026での発表、那須地域におけるSNS観光研究、地方店舗の情報発信、Save → Plan → Impulseモデルに関する取材・講演・共同研究のご相談を受け付けています。</p><ul><li>新聞・テレビ・WEBメディアの取材</li><li>自治体・観光協会向け説明</li><li>研究者・大学との共同研究</li><li>地域事業者向け講演</li><li>SNS・AI・地域DXに関する講演</li><li>研究データ・図版の確認</li></ul></div><aside><p>株式会社エックスブレーンズ<br />代表取締役　藤井 実彦</p>{MEDIA_EMAIL && <p><small>EMAIL</small><a href={`mailto:${MEDIA_EMAIL}`}>{MEDIA_EMAIL}</a></p>}<a className={styles.contactButton} href={contactHref}>取材・お問い合わせ →</a></aside></div>
         </section>
-      </article>
+        </article>
+      </div>
+      <div className="lang-en" lang="en">
+        <EnglishSummary />
+      </div>
     </>
   )
 }

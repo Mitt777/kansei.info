@@ -78,6 +78,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 ul, ol { list-style: none; }
 h1,h2,h3,h4,h5 { font-weight: 500; line-height: 1.35; }
 
+/* ── Shared bilingual page visibility ── */
+html:not([data-page-lang='en']) .lang-en { display: none; }
+html[data-page-lang='en'] .lang-ja { display: none; }
+
 /* ── ユーティリティ ── */
 .container {
   width: 100%;
