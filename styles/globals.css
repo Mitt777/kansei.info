@@ -501,6 +501,22 @@ html[data-page-lang='en'] .lang-ja { display: none; }
 .ab-hcii-label { font-size: 10px; letter-spacing: 0.15em; font-family: var(--font-mono); color: var(--color-frameworks); margin-bottom: 6px; }
 .ab-hcii-title { font-size: 13px; font-weight: 500; margin-bottom: 6px; line-height: 1.45; }
 .ab-hcii-desc { font-size: 12px; color: var(--color-text-sub); line-height: 1.65; }
+.ab-en-hero { padding-top: 52px; }
+.ab-en-tagline { margin: -10px 0 22px; color: var(--color-en); font-family: var(--font-serif); font-size: 18px; font-style: italic; }
+.ab-en-body .ab-section h2 { font-family: var(--font-serif); font-size: 23px; font-weight: 400; line-height: 1.45; }
+.ab-en-body .ab-section-label { color: var(--color-en); }
+.ab-en-body .ab-section p { font-size: 15px; line-height: 1.95; }
+.ab-en-quote { margin: 24px 0; padding: 22px 24px; border-left: 3px solid var(--color-en); background: var(--color-bg-alt); color: var(--color-text); font-family: var(--font-serif); font-size: 20px; line-height: 1.7; }
+.ab-en-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 24px 0; border: 1px solid var(--color-border); background: var(--color-border); }
+.ab-en-highlights div { padding: 20px; background: var(--color-surface); }
+.ab-en-highlights strong { display: block; margin-bottom: 5px; color: var(--color-text); font: 500 22px var(--font-mono); }
+.ab-en-highlights span { color: var(--color-text-muted); font-size: 11px; line-height: 1.6; }
+.ab-en-company { margin: 20px 0; border-top: 1px solid var(--color-border); }
+.ab-en-company div { display: grid; grid-template-columns: 130px 1fr; gap: 18px; padding: 10px 0; border-bottom: 1px solid var(--color-border-light); }
+.ab-en-company dt { color: var(--color-text-muted); font: 10px var(--font-mono); letter-spacing: .08em; }
+.ab-en-company dd { color: var(--color-text-sub); font-size: 13px; line-height: 1.7; }
+.ab-en-text-link { color: var(--color-en); font-family: var(--font-mono); font-size: 12px; }
+.ab-en-contact { padding: 28px; border: 1px solid var(--color-border); border-left: 3px solid var(--color-en); background: var(--color-bg-alt); }
 
 /* ── Research ── */
 .rs-hero { padding: 80px 24px 64px; border-bottom: 1px solid var(--color-border); }
@@ -737,6 +753,8 @@ html[data-page-lang='en'] .lang-ja { display: none; }
   .research-highlight-inner { grid-template-columns: 1fr; gap: 24px; padding: 24px 20px; }
   .research-highlight h2 { font-size: 18px; line-height: 1.55; }
   .research-highlight-link { width: 100%; justify-content: center; }
+  .ab-en-highlights { grid-template-columns: 1fr; }
+  .ab-en-company div { grid-template-columns: 1fr; gap: 4px; }
   .sections-grid { grid-template-columns: 1fr; }
   .diagnosis-band { grid-template-columns: 1fr; }
   .store-diagnosis-bridge {

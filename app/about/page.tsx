@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import RelatedKnowledge from '@/components/RelatedKnowledge'
+import LanguageSwitch from '@/components/LanguageSwitch'
+import EnglishProfile from './EnglishProfile'
 
 export const metadata: Metadata = {
   title: 'About — 藤井実彦 | kansei.info',
@@ -24,7 +26,9 @@ const manga = [
 export default function AboutPage() {
   return (
     <>
-      <div className="ab-hero">
+      <LanguageSwitch />
+      <div className="lang-ja" lang="ja">
+        <div className="ab-hero">
         <div className="ab-hero-inner">
           <div>
             <div className="ab-portrait" aria-hidden="true">
@@ -161,6 +165,10 @@ export default function AboutPage() {
             <div className="ab-sidebar-item"><Link href="/contact" style={{ color: "var(--color-gold)" }}>お問い合わせ →</Link></div>
           </div>
         </div>
+        </div>
+      </div>
+      <div className="lang-en" lang="en">
+        <EnglishProfile />
       </div>
     </>
   )
