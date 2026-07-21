@@ -7,7 +7,11 @@ export type PageLanguage = 'ja' | 'en'
 
 const STORAGE_KEY = 'kansei-page-language'
 
-export default function LanguageSwitch() {
+type LanguageSwitchProps = {
+  onLanguageChange?: (language: PageLanguage) => void
+}
+
+export default function LanguageSwitch({ onLanguageChange }: LanguageSwitchProps) {
   const [language, setLanguage] = useState<PageLanguage>('ja')
 
   useEffect(() => {
@@ -15,6 +19,7 @@ export default function LanguageSwitch() {
     const initialLanguage: PageLanguage = saved === 'en' ? 'en' : 'ja'
     setLanguage(initialLanguage)
     document.documentElement.dataset.pageLang = initialLanguage
+    onLanguageChange?.(initialLanguage)
 
     return () => {
       delete document.documentElement.dataset.pageLang
@@ -25,6 +30,7 @@ export default function LanguageSwitch() {
     setLanguage(nextLanguage)
     window.localStorage.setItem(STORAGE_KEY, nextLanguage)
     document.documentElement.dataset.pageLang = nextLanguage
+    onLanguageChange?.(nextLanguage)
   }
 
   return (
@@ -49,4 +55,3 @@ export default function LanguageSwitch() {
     </div>
   )
 }
-

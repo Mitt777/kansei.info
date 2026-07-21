@@ -428,6 +428,36 @@ html[data-page-lang='en'] .lang-ja { display: none; }
   border-radius: var(--radius-md);
 }
 
+/* ── Contact ── */
+.contact-hero { padding-top: 56px; }
+.contact-help { margin-bottom: 48px; }
+.contact-section-label, .contact-form-label { margin-bottom: 16px; color: var(--color-text-muted); font: 10px var(--font-mono); letter-spacing: .2em; text-transform: uppercase; }
+.contact-help-list { display: flex; flex-direction: column; gap: 1px; background: var(--color-border); }
+.contact-help-item { display: flex; gap: 16px; padding: 17px 20px; background: var(--color-surface); align-items: flex-start; }
+.contact-help-item > span { flex-shrink: 0; font-size: 18px; }
+.contact-help-item h2 { margin-bottom: 3px; font-size: 14px; font-weight: 500; }
+.contact-help-item p { color: var(--color-text-sub); font-size: 13px; line-height: 1.65; }
+.contact-form { padding: 32px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.contact-form-label { margin-bottom: 20px; color: var(--color-gold); }
+.contact-form-en .contact-form-label { color: var(--color-en); }
+.contact-fields { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
+.contact-field-label { display: block; margin-bottom: 6px; color: var(--color-text-muted); font: 12px var(--font-mono); }
+.contact-type-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.contact-type-options button { padding: 6px 14px; border: 1px solid var(--color-border); border-radius: 2px; background: var(--color-surface); color: var(--color-text-sub); font-size: 12px; }
+.contact-type-options button.selected { border-color: var(--color-gold); background: var(--color-gold-pale); color: var(--color-gold); }
+.contact-form-en .contact-type-options button.selected { border-color: var(--color-en); background: rgba(20,184,166,.06); color: var(--color-en); }
+.contact-fields input, .contact-fields textarea { width: 100%; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); outline: none; background: var(--color-bg); font: 14px var(--font-sans); box-sizing: border-box; }
+.contact-fields input:focus, .contact-fields textarea:focus { border-color: var(--color-gold); }
+.contact-form-en .contact-fields input:focus, .contact-form-en .contact-fields textarea:focus { border-color: var(--color-en); }
+.contact-fields textarea { resize: vertical; }
+.contact-submit-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.contact-submit-row button { padding: 12px 28px; border-radius: var(--radius-sm); background: var(--color-text); color: var(--color-text-inv); font-size: 14px; font-weight: 500; }
+.contact-submit-row button:disabled { cursor: not-allowed; background: var(--color-border); color: var(--color-text-muted); }
+.contact-submit-row span { color: var(--color-text-muted); font-size: 12px; }
+.contact-diagnosis { margin-top: 40px; padding: 24px; display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg-alt); }
+.contact-diagnosis h2 { margin-bottom: 4px; font-size: 14px; font-weight: 500; }
+.contact-diagnosis p { color: var(--color-text-sub); font-size: 13px; }
+
 /* ── Manifesto ── */
 .mf-hero {
   position: relative; padding: 96px 24px 80px; border-bottom: 1px solid var(--color-border);
@@ -755,6 +785,8 @@ html[data-page-lang='en'] .lang-ja { display: none; }
   .research-highlight-link { width: 100%; justify-content: center; }
   .ab-en-highlights { grid-template-columns: 1fr; }
   .ab-en-company div { grid-template-columns: 1fr; gap: 4px; }
+  .contact-form { padding: 24px 20px; }
+  .contact-submit-row > button, .contact-diagnosis .btn-secondary { width: 100%; justify-content: center; }
   .sections-grid { grid-template-columns: 1fr; }
   .diagnosis-band { grid-template-columns: 1fr; }
   .store-diagnosis-bridge {
