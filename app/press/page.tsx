@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import styles from './page.module.css'
 import { PRESS_EMAIL, futureSections, latestNews, photos, pressKitItems, pressReleases, researchAreas } from './content'
-import { academicResources, paper } from './academic-content'
+import { academicResources, futureResearch, paper } from './academic-content'
 import { PUBLIC_MODE } from './config'
 
 export const metadata: Metadata = {
@@ -99,6 +99,22 @@ export default function PressPage() {
       <div className={styles.academicGrid}>{academicResources.map(resource => <article className={styles.academicCard} key={resource.title}>
         <span>{resource.type}</span><h3>{resource.title}</h3><p>{resource.description}</p><div className={styles.resourceMeta}><small>{resource.language}</small><small>{resource.format}</small></div><nav>{resource.actions.map(action => <a href={action.href} download={action.download} target={action.download ? undefined : '_blank'} rel={action.download ? undefined : 'noreferrer'} key={action.label}>{action.label}{action.download ? ' ↓' : ' ↗'}</a>)}</nav>
       </article>)}</div>
+      <div className={styles.researchOutlook}>
+        <article className={styles.futureResearch}>
+          <span>FUTURE RESEARCH</span><h3>Current Researchから次の研究へ</h3>
+          <div className={styles.researchPath}>
+            <div><small>CURRENT RESEARCH</small><strong>✓ {futureResearch.current}</strong></div><b aria-hidden="true">↓</b>
+            <div><small>NEXT</small>{futureResearch.next.map(item => <strong key={item}>{item}</strong>)}</div>
+          </div>
+          <p>{futureResearch.descriptionJa}</p><p lang="en">{futureResearch.descriptionEn}</p>
+        </article>
+        <aside className={styles.researchCollaboration}>
+          <span>RESEARCH COLLABORATION</span><h3>共同研究について</h3>
+          <p lang="en">If you are interested in collaborative research on HCI, AI, Tourism, or Self-Realization Navigation, please feel free to contact us.</p>
+          <p>HCI、AI、地域観光、Self-Realization Navigationに関する共同研究にご関心がありましたら、お気軽にお問い合わせください。</p>
+          <Link href="/contact">Contact / お問い合わせ →</Link>
+        </aside>
+      </div>
     </section>
 
     <section className={`${styles.section} ${styles.screenOnly}`}>

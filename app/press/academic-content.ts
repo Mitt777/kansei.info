@@ -49,3 +49,14 @@ export const academicResources = [
     actions: [{ label: '研究Q&Aをダウンロード', href: '/press/academic/hcii-2026-research-qa-ja.pdf', download: true }],
   },
 ]
+
+export const futureResearch = {
+  current: 'HCII 2026',
+  next: [
+    'Self-Realization Navigation',
+    'AI Employment Transition',
+    'Human–AI Collaboration',
+  ],
+  descriptionJa: 'HCII 2026で得られた知見を起点として、人間の意思決定、自己実現支援、雇用転換、Human–AI Collaborationへ研究領域を展開していきます。',
+  descriptionEn: 'Building on the HCII 2026 study, future research will explore human decision-making, Self-Realization Navigation, AI-supported employment transitions, and Human–AI Collaboration.',
+}
