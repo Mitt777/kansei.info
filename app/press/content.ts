@@ -28,7 +28,7 @@ export const pressReleases = [
     downloads: [
       { label: 'PDF', href: '/press/releases/kansei-research-hcii2026-best-paper-release-ja.pdf' },
       { label: 'WORD', href: '/press/releases/kansei-research-hcii2026-best-paper-release-ja.docx' },
-      { label: 'TXT', href: '/press/releases/kansei-research-hcii2026-best-paper-release-ja.txt' },
+      { label: 'TEXT', href: '/press/releases/kansei-research-hcii2026-best-paper-release-ja.txt' },
     ],
   },
 ]

@@ -14,6 +14,7 @@
 - [ ] 写真の `alt`、キャプション、撮影者クレジットを設定した
 - [ ] Press ReleaseのPDF・Word・TXTが同一内容か確認した
 - [ ] Press Kit 6点の内容、日付、連絡先を確認した
+- [ ] Press Kit ZIPを展開し、PDF・Word・TXTがすべて開けることを確認した
 - [ ] DOI、Springer、HCII、Booksの各リンクを開いて確認した
 
 ## 個人情報・取材対応
@@ -31,6 +32,7 @@
 - [ ] OGP画像を正式なPress Center用画像へ差し替えた
 - [ ] canonical URLが `https://kansei.info/press` であることを確認した
 - [ ] PC・スマートフォンで表示とダウンロードを再確認した
+- [ ] ブラウザの印刷プレビューでA4レイアウトを確認した
 - [ ] Lighthouseまたは同等の方法で基本的なアクセシビリティを確認した
 
 ## 公開後

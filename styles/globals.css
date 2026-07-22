@@ -816,3 +816,10 @@ html[data-page-lang='en'] .lang-ja { display: none; }
   .rs-grid { grid-template-columns: 1fr; }
   [id^="term-"] > div:last-child { grid-template-columns: 1fr !important; }
 }
+@media print {
+  body:has(.press-page) > .header,
+  body:has(.press-page) > .mobile-menu,
+  body:has(.press-page) > footer {
+    display: none !important;
+  }
+}

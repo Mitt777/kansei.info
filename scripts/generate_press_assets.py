@@ -1,4 +1,5 @@
 from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import LETTER
@@ -122,4 +123,11 @@ kit_specs = {
 for filename, (title, kicker, sections) in kit_specs.items():
     pdf(KIT_DIR / filename, title, kicker, sections)
 
-print(f'Generated {1 + len(kit_specs)} PDFs, 1 DOCX, and 1 TXT')
+zip_path = ROOT / 'public' / 'press' / 'kansei-research-press-kit.zip'
+with ZipFile(zip_path, 'w', ZIP_DEFLATED) as archive:
+    for path in sorted(RELEASE_DIR.iterdir()):
+        archive.write(path, Path('Press Release') / path.name)
+    for path in sorted(KIT_DIR.iterdir()):
+        archive.write(path, Path('Press Kit') / path.name)
+
+print(f'Generated {1 + len(kit_specs)} PDFs, 1 DOCX, 1 TXT, and 1 ZIP')
