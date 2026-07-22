@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { PUBLIC_MODE } from '@/app/press/config'
 
 const navItems = [
   { href: '/manifesto',  label: 'Manifesto', labelJa: '思想' },
@@ -11,6 +12,7 @@ const navItems = [
   { href: '/fieldwork',  label: 'Fieldwork',  labelJa: '現場' },
   { href: '/books',      label: 'Books',      labelJa: '書籍' },
   { href: '/about',      label: 'About',      labelJa: '著者' },
+  ...(PUBLIC_MODE ? [{ href: '/press', label: 'Press', labelJa: '報道' }] : []),
   { href: '/en',         label: 'EN',         labelJa: '' },
 ]
 

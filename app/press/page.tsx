@@ -3,13 +3,17 @@ import Image from 'next/image'
 import Link from 'next/link'
 import styles from './page.module.css'
 import { PRESS_EMAIL, futureSections, latestNews, photos, pressKitItems, pressReleases, researchAreas } from './content'
+import { academicResources, paper } from './academic-content'
+import { PUBLIC_MODE } from './config'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://kansei.info'),
   title: 'Press Center | Kansei Research',
   description: 'Kansei Research Projectの研究成果、報道資料、研究概要、プロフィール、写真素材を提供する公式Press Centerです。',
   alternates: { canonical: 'https://kansei.info/press' },
-  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noimageindex: true } },
+  robots: PUBLIC_MODE
+    ? { index: true, follow: true }
+    : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noimageindex: true } },
   openGraph: {
     title: 'Press Center | Kansei Research',
     description: 'Resources for Media, Researchers and Partners.',
@@ -26,6 +30,11 @@ function Heading({ label, children }: { label: string; children: React.ReactNode
 }
 
 export default function PressPage() {
+  const visiblePhotos = PUBLIC_MODE
+    ? photos
+    : photos.map(([label, title]) => label === 'CERTIFICATE' ? ['RESEARCH', '研究資料（公開時に差し替え）'] as const : [label, title] as const)
+  const visibleFutureSections = PUBLIC_MODE ? futureSections : futureSections.filter(([title]) => title !== 'Awards')
+
   return <main className={`${styles.page} press-page`}>
     <nav className={styles.breadcrumb} aria-label="パンくずリスト"><Link href="/">kansei.info</Link><span>›</span><span>Press Center</span></nav>
 
@@ -52,35 +61,50 @@ export default function PressPage() {
       <div className={styles.areas}>{researchAreas.map(area => <span key={area}>{area}</span>)}</div>
     </section>
 
-    <section className={`${styles.section} ${styles.alt}`}>
+    {PUBLIC_MODE && <section className={`${styles.section} ${styles.alt}`}>
       <Heading label="NEWS">最新情報</Heading>
       <div className={styles.newsGrid}>{latestNews.map(item => <article className={styles.newsCard} key={item.title}>
         <div><time>{item.date}</time><span>{item.category}</span></div><h3>{item.title}</h3><p>{item.summary}</p><Link href={item.href}>研究成果を見る →</Link>
       </article>)}</div>
-    </section>
+    </section>}
 
-    <section className={styles.section}>
+    {PUBLIC_MODE && <section className={styles.section}>
       <Heading label="PRESS RELEASE">プレスリリース</Heading>
       <div className={styles.releaseList}>{pressReleases.map(item => <article key={item.title}>
         <time>{item.date}</time><div><h3>{item.title}</h3><nav aria-label={`${item.title}のダウンロード`}>
           {item.downloads.map(download => <a href={download.href} download key={download.label}>{download.label}<span>↓</span></a>)}
         </nav></div>
       </article>)}</div>
-    </section>
+    </section>}
 
     <section className={`${styles.section} ${styles.dark}`}>
       <Heading label="PRESS KIT">報道・研究関係者向け資料</Heading>
       <p className={styles.sectionLead}>掲載、取材準備、研究紹介に必要な基本情報を、用途別のPDFにまとめています。</p>
-      <a className={styles.downloadAll} href="/press/kansei-research-press-kit.zip" download><span>ALL FILES / ZIP</span><strong>Press Kitをまとめてダウンロード</strong><b>DOWNLOAD ↓</b></a>
+      {PUBLIC_MODE && <a className={styles.downloadAll} href="/press/kansei-research-press-kit.zip" download><span>ALL FILES / ZIP</span><strong>Press Kitをまとめてダウンロード</strong><b>DOWNLOAD ↓</b></a>}
       <div className={styles.kitGrid}>{pressKitItems.map(([title, body, href]) => <a href={href} download className={styles.kitCard} key={title}>
         <span>PDF</span><h3>{title}</h3><p>{body}</p><b>DOWNLOAD ↓</b>
       </a>)}</div>
+      <div className={styles.academicGuide}><p>発表論文、プレゼンテーション資料、日英の研究Q&amp;Aなどの詳細な学術資料は、Academic Resourcesからご覧いただけます。</p><p lang="en">Detailed academic materials, including the published paper, presentation slides, and bilingual research Q&amp;A, are available in Academic Resources.</p><a href="#academic-resources">Academic Resourcesを見る ↓</a></div>
+    </section>
+
+    <section className={`${styles.section} ${styles.academic}`} id="academic-resources">
+      <Heading label="ACADEMIC RESOURCES">研究者・大学・観光関係者向け学術資料</Heading>
+      <p className={styles.sectionLead}>Press Kitとは分けて、発表論文の書誌情報、公開用スライド、内部注記を除いた日英の研究Q&amp;Aを整理しています。</p>
+      <article className={styles.paperDetail}>
+        <div><span>PUBLISHED PAPER</span><h3>{paper.title}</h3></div>
+        <dl><div><dt>Author</dt><dd>{paper.author}</dd></div><div><dt>Conference</dt><dd>{paper.conference}</dd></div><div><dt>Publication</dt><dd>{paper.publication}</dd></div><div><dt>DOI</dt><dd>{paper.doi}</dd></div></dl>
+        <div className={styles.paperSummaries}><p lang="ja"><b>日本語要約</b>{paper.summaryJa}</p><p lang="en"><b>English Summary</b>{paper.summaryEn}</p></div>
+        <nav><a href={paper.doiUrl} target="_blank" rel="noreferrer">View DOI ↗</a><a href={paper.publicationUrl} target="_blank" rel="noreferrer">View Publication ↗</a></nav>
+      </article>
+      <div className={styles.academicGrid}>{academicResources.map(resource => <article className={styles.academicCard} key={resource.title}>
+        <span>{resource.type}</span><h3>{resource.title}</h3><p>{resource.description}</p><div className={styles.resourceMeta}><small>{resource.language}</small><small>{resource.format}</small></div><nav>{resource.actions.map(action => <a href={action.href} download={action.download} target={action.download ? undefined : '_blank'} rel={action.download ? undefined : 'noreferrer'} key={action.label}>{action.label}{action.download ? ' ↓' : ' ↗'}</a>)}</nav>
+      </article>)}</div>
     </section>
 
     <section className={`${styles.section} ${styles.screenOnly}`}>
       <Heading label="PHOTOS">写真素材</Heading>
       <p className={styles.sectionLead}>公開時に高解像度の公式写真へ差し替えます。現在の画像はレイアウト確認用です。</p>
-      <div className={styles.photoGrid}>{photos.map(([label, title], index) => <figure key={label}>
+      <div className={styles.photoGrid}>{visiblePhotos.map(([label, title], index) => <figure key={label}>
         <div className={styles.photoPlaceholder}><span>PHOTO {String(index + 1).padStart(2, '0')}</span><small>REPLACE BEFORE PUBLICATION</small></div>
         <figcaption><span>{label}</span>{title}</figcaption>
       </figure>)}</div>
@@ -101,7 +125,7 @@ export default function PressPage() {
 
     <section className={`${styles.section} ${styles.future} ${styles.screenOnly}`}>
       <Heading label="GROWING ARCHIVE">今後追加するアーカイブ</Heading>
-      <div>{futureSections.map(([title, ja]) => <article key={title}><span>{title}</span><p>{ja}</p><small>COMING LATER</small></article>)}</div>
+      <div>{visibleFutureSections.map(([title, ja]) => <article key={title}><span>{title}</span><p>{ja}</p><small>COMING LATER</small></article>)}</div>
     </section>
 
     <section className={`${styles.section} ${styles.profile}`}>
