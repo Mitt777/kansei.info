@@ -14,9 +14,9 @@ import {
   timeline,
 } from './content'
 
-const pageTitle = '那須のSNS観光研究「Save → Plan → Impulse」｜HCII 2026・Springer掲載'
+const pageTitle = 'HCII 2026 Best Paper Award受賞｜那須のSNS観光研究「Save → Plan → Impulse」'
 
-const pageDescription = '那須地域で実施した60日間・468本のSNS動画観測から、Instagramは保存、YouTubeは計画、TikTokは衝動という観光意思決定上の役割を明らかにしたHCII 2026研究成果。'
+const pageDescription = 'HCII 2026 Best Paper Award受賞。那須地域で実施した60日間・468本のSNS動画観測から、Instagramは保存、YouTubeは計画、TikTokは衝動という観光意思決定上の役割を示した研究成果です。'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://kansei.info'),
@@ -50,6 +50,7 @@ const jsonLd = {
   about: ['Short-form video', 'Tourist mobility', 'Save Plan Impulse', 'Kansei Resonance', 'Nasu, Japan'],
   inLanguage: ['en', 'ja'],
   datePublished: '2026-07-31',
+  award: 'HCI International 2026 Best Paper Award',
 }
 
 function SectionHeading({ label, children }: { label: string; children: React.ReactNode }) {
@@ -72,6 +73,7 @@ export default function Hcii2026Page() {
 
         <header className={styles.hero}>
           <div className={styles.heroCopy}>
+            <p className={styles.awardBadge}>BEST PAPER AWARD · HCII 2026</p>
             <p className={styles.kicker}>HCII 2026 / SPRINGER LNCS</p>
             <h1>
               那須から始まったSNS観光研究が、<br />
@@ -96,6 +98,7 @@ export default function Hcii2026Page() {
               <div><dt>DATA</dt><dd>60日 / 468本 / 300万+</dd></div>
               <div><dt>MODEL</dt><dd>Save → Plan → Impulse</dd></div>
               <div><dt>PUBLICATION</dt><dd>Springer LNCS 16715</dd></div>
+              <div><dt>AWARD</dt><dd>Best Paper Award · HCII 2026</dd></div>
             </dl>
           </aside>
         </header>

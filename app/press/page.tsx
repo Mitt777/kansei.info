@@ -4,7 +4,7 @@ import Link from 'next/link'
 import styles from './page.module.css'
 import { PRESS_EMAIL, futureSections, latestNews, photos, pressKitItems, pressReleases, researchAreas } from './content'
 import { academicResources, futureResearch, paper } from './academic-content'
-import { PUBLIC_MODE } from './config'
+import { PRESS_PHOTOS_READY, PUBLIC_MODE } from './config'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://kansei.info'),
@@ -117,14 +117,14 @@ export default function PressPage() {
       </div>
     </section>
 
-    <section className={`${styles.section} ${styles.screenOnly}`}>
+    {PRESS_PHOTOS_READY && <section className={`${styles.section} ${styles.screenOnly}`}>
       <Heading label="PHOTOS">写真素材</Heading>
       <p className={styles.sectionLead}>公開時に高解像度の公式写真へ差し替えます。現在の画像はレイアウト確認用です。</p>
       <div className={styles.photoGrid}>{visiblePhotos.map(([label, title], index) => <figure key={label}>
         <div className={styles.photoPlaceholder}><span>PHOTO {String(index + 1).padStart(2, '0')}</span><small>REPLACE BEFORE PUBLICATION</small></div>
         <figcaption><span>{label}</span>{title}</figcaption>
       </figure>)}</div>
-    </section>
+    </section>}
 
     <section className={`${styles.section} ${styles.alt} ${styles.printPageBreak}`}>
       <Heading label="PUBLICATIONS">出版・研究成果</Heading>

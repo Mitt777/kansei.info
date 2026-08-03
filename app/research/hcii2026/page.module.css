@@ -3,6 +3,7 @@
 .breadcrumb a:hover { color: var(--accent); }
 .hero { max-width: var(--max-width); margin: 0 auto; padding: 64px 24px 88px; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, .75fr); gap: 64px; align-items: center; }
 .kicker, .heading > p { color: var(--accent); font: 10px var(--font-mono); letter-spacing: .25em; text-transform: uppercase; }
+.awardBadge { display: inline-flex; margin-bottom: 18px; padding: 8px 12px; border: 1px solid var(--color-gold); color: #80661f; background: rgba(196,165,85,.08); font: 600 10px var(--font-mono); letter-spacing: .15em; }
 .kicker { margin-bottom: 22px; display: flex; align-items: center; gap: 12px; }
 .kicker::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
 .hero h1 { max-width: 720px; margin-bottom: 28px; font-size: clamp(2rem, 4.4vw, 3.65rem); font-weight: 300; line-height: 1.28; letter-spacing: -.025em; }

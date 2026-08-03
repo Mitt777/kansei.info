@@ -29,6 +29,7 @@ export default function EnglishSummary() {
 
       <header className={`${styles.hero} ${styles.enHero}`}>
         <div className={styles.heroCopy}>
+          <p className={styles.awardBadge}>BEST PAPER AWARD · HCII 2026</p>
           <p className={styles.kicker}>HCII 2026 / SPRINGER LNCS</p>
           <p className={styles.enPhilosophy}>From Local Practice to International Research.</p>
           <h1>From Local Practice<br />to International Research</h1>
@@ -128,4 +129,3 @@ export default function EnglishSummary() {
     </article>
   )
 }
-
