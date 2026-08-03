@@ -79,6 +79,9 @@ export default function Hcii2026Page() {
               那須から始まったSNS観光研究が、<br />
               国際学会HCII 2026へ。
             </h1>
+            <p className={styles.awardStatement}>
+              株式会社エックスブレーンズが運営するKansei Research Projectによる本研究は、カナダ・モントリオールで開催されたHCI International 2026においてBest Paper Awardを受賞しました。
+            </p>
             <p className={styles.heroSummary}>
               <b>Instagramは「保存」、YouTubeは「計画」、TikTokは「衝動」。</b><br />
               60日間・468本の動画観測から、SNSが旅行者の意思決定に果たす異なる役割を明らかにしました。

@@ -34,6 +34,7 @@ export default function EnglishSummary() {
           <p className={styles.enPhilosophy}>From Local Practice to International Research.</p>
           <h1>From Local Practice<br />to International Research</h1>
           <p className={styles.enModel}>Save → Plan → Impulse</p>
+          <p className={styles.awardStatement}>This study by the Kansei Research Project, operated by Xbrains Inc., received a Best Paper Award at HCI International 2026 in Montreal, Canada.</p>
           <p className={styles.enHeroSummary}>Understanding how Instagram, YouTube, and TikTok support different stages of tourist decision-making.</p>
           <p className={styles.heroLead}>A field-based research project exploring how digital experiences become real human actions.</p>
           <div className={styles.actions}>
