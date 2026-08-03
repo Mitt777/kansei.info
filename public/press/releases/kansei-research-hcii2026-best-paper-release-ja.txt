@@ -6,6 +6,9 @@ PRESS RELEASE / 2026
 Kansei Research Project（主宰：藤井実彦）は、栃木県那須地域をフィールドとして実施したSNS観光研究「Save → Plan → Impulse」が、国際会議HCI International 2026においてBest Paper Awardを受賞したことをお知らせします。
 本研究は、Instagram、YouTube、TikTokが観光客の意思決定の異なる段階を支える可能性を、60日間・468本の動画観測と視聴者反応の分析から示したものです。
 
+HCIIについて
+HCI International（HCII）は、1984年に始まった、人とコンピュータの関係を扱うHuman-Computer Interaction（HCI）分野の国際会議です。2026年大会は第28回としてカナダ・モントリオールで開催され、94か国から大学・研究機関・企業・政府機関の7,435人が研究成果を投稿しました。査読を経た1,463本の論文と360本のショート研究論文が、Springerの国際学術シリーズに収録されています。
+
 研究の主な発見
 Instagramは将来の訪問候補を記憶する「Save」、YouTubeは比較・学習・準備を進める「Plan」、TikTokは即時的な好奇心と訪問意欲を生む「Impulse」として機能する傾向が示されました。
 本研究はプラットフォームの優劣を示すものではなく、旅行者の意思決定段階に応じて、各SNSが異なる役割を担いうることを提案しています。

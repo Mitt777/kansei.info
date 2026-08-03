@@ -36,6 +36,7 @@ QUOTE = ParagraphStyle('PressQuote', parent=BODY, fontName='PressSerif', fontSiz
 
 PHILOSOPHY = 'Research begins in the field. Its value is tested through research. Its purpose is to return to society.'
 CONTACT = 'Kansei Research Project / 株式会社エックスブレーンズ / 藤井 実彦 / mitfujii@gmail.com / 〒203-0053 東京都東久留米市本町2-3-1'
+DOCX_FONT = 'Arial Unicode MS'
 
 def footer(canvas, doc):
     canvas.saveState()
@@ -82,6 +83,7 @@ def kit_pdf(path, title, kicker, pages):
 release_title = '那須発のSNS観光研究が、国際会議HCII 2026でBest Paper Awardを受賞'
 release_sections = [
     ('発表概要', ['Kansei Research Project（主宰：藤井実彦）は、栃木県那須地域をフィールドとして実施したSNS観光研究「Save → Plan → Impulse」が、国際会議HCI International 2026においてBest Paper Awardを受賞したことをお知らせします。', '本研究は、Instagram、YouTube、TikTokが観光客の意思決定の異なる段階を支える可能性を、60日間・468本の動画観測と視聴者反応の分析から示したものです。']),
+    ('HCIIについて', ['HCI International（HCII）は、1984年に始まった、人とコンピュータの関係を扱うHuman-Computer Interaction（HCI）分野の国際会議です。2026年大会は第28回としてカナダ・モントリオールで開催され、94か国から大学・研究機関・企業・政府機関の7,435人が研究成果を投稿しました。査読を経た1,463本の論文と360本のショート研究論文が、Springerの国際学術シリーズに収録されています。']),
     ('研究の主な発見', ['Instagramは将来の訪問候補を記憶する「Save」、YouTubeは比較・学習・準備を進める「Plan」、TikTokは即時的な好奇心と訪問意欲を生む「Impulse」として機能する傾向が示されました。', '本研究はプラットフォームの優劣を示すものではなく、旅行者の意思決定段階に応じて、各SNSが異なる役割を担いうることを提案しています。']),
     ('那須から始まった研究', ['研究の出発点は研究室ではなく、那須地域の飲食店、カフェ、観光施設を訪ねる現場活動でした。魅力ある場所の価値がオンライン上で十分に届いていないという課題を、実践、データ、国際研究へつなげました。']),
     ('論文情報', ['Paper: Save → Plan → Impulse: A Cross-Platform Sequential Model of Short-Form Video Influence on Tourist Mobility in Car-Centric Rural Regions', 'Conference: HCI International 2026 / Publisher: Springer Nature / Series: Lecture Notes in Computer Science', 'DOI: 10.1007/978-3-032-31407-9_5']),
@@ -102,17 +104,17 @@ section = doc.sections[0]
 section.page_width, section.page_height = Inches(8.5), Inches(11)
 section.top_margin = section.bottom_margin = section.left_margin = section.right_margin = Inches(1)
 normal = doc.styles['Normal']
-normal.font.name, normal.font.size = 'Arial Unicode MS', Pt(10.5)
-normal._element.rPr.rFonts.set(qn('w:ascii'), 'Arial Unicode MS')
-normal._element.rPr.rFonts.set(qn('w:hAnsi'), 'Arial Unicode MS')
-normal._element.rPr.rFonts.set(qn('w:eastAsia'), 'Arial Unicode MS')
+normal.font.name, normal.font.size = DOCX_FONT, Pt(10.5)
+normal._element.rPr.rFonts.set(qn('w:ascii'), DOCX_FONT)
+normal._element.rPr.rFonts.set(qn('w:hAnsi'), DOCX_FONT)
+normal._element.rPr.rFonts.set(qn('w:eastAsia'), DOCX_FONT)
 normal.paragraph_format.space_after, normal.paragraph_format.line_spacing = Pt(6), 1.1
 for name, size, before, after in [('Title', 25, 0, 12), ('Heading 1', 16, 16, 8), ('Heading 2', 13, 12, 6), ('Heading 3', 12, 8, 4)]:
     st = doc.styles[name]
-    st.font.name, st.font.size, st.font.color.rgb = 'Arial Unicode MS', Pt(size), RGBColor(32, 35, 51)
-    st._element.rPr.rFonts.set(qn('w:ascii'), 'Arial Unicode MS')
-    st._element.rPr.rFonts.set(qn('w:hAnsi'), 'Arial Unicode MS')
-    st._element.rPr.rFonts.set(qn('w:eastAsia'), 'Arial Unicode MS')
+    st.font.name, st.font.size, st.font.color.rgb = DOCX_FONT, Pt(size), RGBColor(32, 35, 51)
+    st._element.rPr.rFonts.set(qn('w:ascii'), DOCX_FONT)
+    st._element.rPr.rFonts.set(qn('w:hAnsi'), DOCX_FONT)
+    st._element.rPr.rFonts.set(qn('w:eastAsia'), DOCX_FONT)
     st.paragraph_format.space_before, st.paragraph_format.space_after = Pt(before), Pt(after)
 p = doc.add_paragraph()
 p.add_run('PRESS RELEASE / 2026').bold = True
@@ -120,8 +122,10 @@ p.runs[0].font.color.rgb = RGBColor(154, 122, 41)
 title_p = doc.add_paragraph()
 title_p.paragraph_format.space_after = Pt(16)
 title_run = title_p.add_run(release_title)
-title_run.font.name = 'Arial Unicode MS'
-title_run._element.rPr.rFonts.set(qn('w:eastAsia'), 'Arial Unicode MS')
+title_run.font.name = DOCX_FONT
+title_run._element.rPr.rFonts.set(qn('w:ascii'), DOCX_FONT)
+title_run._element.rPr.rFonts.set(qn('w:hAnsi'), DOCX_FONT)
+title_run._element.rPr.rFonts.set(qn('w:eastAsia'), DOCX_FONT)
 title_run.font.size = Pt(24)
 title_run.font.color.rgb = RGBColor(32, 35, 51)
 for heading, paragraphs in release_sections:
