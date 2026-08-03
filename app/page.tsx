@@ -117,8 +117,8 @@ export default function HomePage() {
               <span className="hero-meta-label">著書（日英）</span>
             </div>
             <div className="hero-meta-item">
-              <span className="hero-meta-val">HCII</span>
-              <span className="hero-meta-label">国際学会採択</span>
+              <span className="hero-meta-val">Best Paper</span>
+              <span className="hero-meta-label">HCII 2026 受賞</span>
             </div>
           </div>
         </div>
@@ -138,19 +138,21 @@ export default function HomePage() {
       <section className="research-highlight" aria-labelledby="research-highlight-title">
         <div className="research-highlight-inner">
           <div className="research-highlight-copy">
+            <p className="research-highlight-award">BEST PAPER AWARD · HCII 2026</p>
             <p className="research-highlight-label">RESEARCH HIGHLIGHT / HCII 2026</p>
             <h2 id="research-highlight-title">
-              那須のSNS観光研究「Save → Plan → Impulse」
+              那須のSNS観光研究「Save → Plan → Impulse」が<br />Best Paper Awardを受賞しました。
             </h2>
             <p>
               Instagramは「保存」、YouTubeは「計画」、TikTokは「衝動」。
-              60日間・468本の動画観測から、SNSが観光意思決定に果たす異なる役割を研究しました。
+              60日間・468本の動画観測から、SNSが観光意思決定に果たす異なる役割を研究し、HCI International 2026でBest Paper Awardに選ばれました。
             </p>
             <small>From Local Practice to International Research.</small>
           </div>
-          <Link href="/research/hcii2026" className="btn-secondary research-highlight-link">
-            研究成果を見る →
-          </Link>
+          <div className="research-highlight-actions">
+            <Link href="/research/hcii2026" className="btn-secondary research-highlight-link">研究成果を見る →</Link>
+            <Link href="/press" className="research-highlight-press-link">Press Center・報道資料 →</Link>
+          </div>
         </div>
       </section>
 
