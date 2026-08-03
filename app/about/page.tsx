@@ -53,7 +53,7 @@ export default function AboutPage() {
           <div className="ab-stats">
             <div className="ab-stat"><div className="ab-stat-val">20年</div><div className="ab-stat-label">WEB独立歴</div></div>
             <div className="ab-stat"><div className="ab-stat-val">468本</div><div className="ab-stat-label">動画観測数</div></div>
-            <div className="ab-stat"><div className="ab-stat-val">9冊</div><div className="ab-stat-label">著書（日英）</div></div>
+            <div className="ab-stat"><div className="ab-stat-val">13冊</div><div className="ab-stat-label">著書（日英）</div></div>
             <div className="ab-stat"><div className="ab-stat-val">HCII</div><div className="ab-stat-label">国際学会採択</div></div>
           </div>
         </div>
@@ -131,7 +131,7 @@ export default function AboutPage() {
               { href: "/manifesto", type: "essay" as const, title: "Manifesto", description: "思想宣言" },
               { href: "/research/hcii2026", type: "research" as const, title: "HCII2026論文", description: "学術的検証" },
               { href: "/fieldwork/nasu", type: "fieldwork" as const, title: "那須フィールドワーク", description: "60日468本の観測記録" },
-              { href: "/books", type: "book" as const, title: "著作一覧", description: "9冊抜粋公開" },
+              { href: "/books", type: "book" as const, title: "著作一覧", description: "13冊抜粋公開" },
             ]}
           />
         </div>
