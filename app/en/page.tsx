@@ -4,7 +4,7 @@ import SectionCard from '@/components/SectionCard'
 
 export const metadata: Metadata = {
   title: 'kansei.info — International Knowledge Space',
-  description: 'Sekaikan Marketing · Atmospheric UX · Pre-Meaning · Human-side Alignment · Save-Plan-Impulse. Knowledge platform by Mitsuhiko Fujii. HCII2026 adopted research.',
+  description: 'International knowledge platform by Mitsuhiko Fujii. The Nasu-based Save–Plan–Impulse study received a Best Paper Award at HCI International 2026.',
 }
 
 const enSections = [
@@ -73,12 +73,12 @@ const enSections = [
   },
   {
     href: '/research/hcii2026',
-    label: 'Research — HCII2026',
+    label: 'Best Paper Award — HCII 2026',
     labelJa: '',
-    title: 'HCII2026: Save-Plan-Impulse Research',
-    description: "Adopted by Human-Computer Interaction International 2026. Kansei-driven regional DX research based on 60-day field study in Nasu, Japan. 468 videos · 3M impressions.",
+    title: 'Save → Plan → Impulse',
+    description: 'Best Paper Award recipient at HCI International 2026. A field-based study from Nasu, Japan, analyzing 468 short-form videos and more than 3 million impressions across Instagram, YouTube, and TikTok.',
     accentColor: 'var(--color-frameworks)',
-    tags: ['HCII2026', 'HCI', 'Academic', 'Field Data'],
+    tags: ['Best Paper Award', 'HCII 2026', 'HCI', 'Field Data'],
   },
   {
     href: '/labs/atmospheric-ux',
@@ -134,15 +134,16 @@ export default function EnPage() {
             <Link href="/en/where-humans-breathe" className="btn-primary">Where Humans Breathe</Link>
             <Link href="/en/books/seo-to-geo" className="btn-primary">From SEO to GEO</Link>
             <Link href="/en/books/spi-regional-dx" className="btn-primary">Read English Books →</Link>
-            <Link href="/research/hcii2026" className="btn-secondary">HCII2026 Research</Link>
+            <Link href="/research/hcii2026" className="btn-secondary">HCII 2026 Best Paper</Link>
+            <Link href="/press" className="btn-secondary">Press Center</Link>
             <Link href="/about" className="btn-secondary">About the Author</Link>
           </div>
           <div style={{ display: 'flex', gap: '32px', flexWrap: 'wrap' }}>
             {[
               { val: '468', label: 'Field videos observed' },
               { val: '3M+', label: 'Impressions recorded' },
-              { val: '12', label: 'Books published (EN/JP)' },
-              { val: 'HCII', label: 'International HCI adopted' },
+              { val: '13', label: 'Books published (EN/JP)' },
+              { val: 'Best Paper', label: 'HCII 2026 Award' },
             ].map((s) => (
               <div key={s.label}>
                 <div style={{ fontSize: '22px', fontWeight: '500', fontFamily: 'var(--font-mono)', color: 'var(--color-text)' }}>{s.val}</div>
@@ -152,6 +153,22 @@ export default function EnPage() {
           </div>
         </div>
       </div>
+
+      <section className="research-highlight" aria-labelledby="en-research-highlight-title" style={{ paddingTop: '56px' }}>
+        <div className="research-highlight-inner">
+          <div className="research-highlight-copy">
+            <p className="research-highlight-award">BEST PAPER AWARD · HCII 2026</p>
+            <p className="research-highlight-label">INTERNATIONAL RESEARCH HIGHLIGHT</p>
+            <h2 id="en-research-highlight-title">From Local Practice to International Research</h2>
+            <p>The Nasu-based study “Save → Plan → Impulse” received a Best Paper Award at HCI International 2026 in Montreal, Canada.</p>
+            <small>Instagram: Save · YouTube: Plan · TikTok: Impulse</small>
+          </div>
+          <div className="research-highlight-actions">
+            <Link href="/research/hcii2026" className="btn-secondary research-highlight-link">View the research →</Link>
+            <Link href="/press" className="research-highlight-press-link">Press Center &amp; Resources →</Link>
+          </div>
+        </div>
+      </section>
 
       <div style={{ background: 'var(--color-bg-alt)', borderBottom: '1px solid var(--color-border)', padding: '48px 24px' }}>
         <div style={{ maxWidth: 'var(--max-width)', margin: '0 auto' }}>

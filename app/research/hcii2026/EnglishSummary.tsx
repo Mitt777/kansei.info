@@ -40,6 +40,7 @@ export default function EnglishSummary() {
           <div className={styles.actions}>
             <a className="btn-primary" href={links.paper} target="_blank" rel="noreferrer">View publication ↗</a>
             <a className="btn-secondary" href="#en-overview">Read the summary</a>
+            <Link className="btn-secondary" href="/press">Press resources</Link>
             <Link className="btn-secondary" href={links.contact}>Contact</Link>
           </div>
         </div>
