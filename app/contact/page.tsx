@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import Script from 'next/script'
 import Link from 'next/link'
 import LanguageSwitch, { type PageLanguage } from '@/components/LanguageSwitch'
 
@@ -30,10 +31,17 @@ const copy = {
     email: 'メールアドレス *',
     company: '会社・店舗名（任意）', companyPlaceholder: '株式会社〇〇 / △△カフェ',
     message: 'お問い合わせ内容 *', messagePlaceholder: 'ご相談内容・ご質問をご記入ください',
-    submit: '送信する →', required: '* は必須項目です',
-    sentTitle: 'メールアプリが開きました',
-    sentBody: 'お問い合わせ内容が本文に入った状態でメールアプリが開いています。そのまま送信してください。',
+    agreeBefore: '', agreeLink: 'プライバシーポリシー', agreeAfter: 'に同意する *',
+    submit: '送信する →', sending: '送信中…', required: '* は必須項目です',
+    sentTitle: '送信しました',
+    sentBody: 'お問い合わせありがとうございます。確認のメールをお送りしました。通常2〜3営業日以内にご返信します。届かない場合は迷惑メールフォルダもご確認ください。',
     back: 'フォームに戻る',
+    errors: {
+      invalid: 'お名前・メールアドレス・お問い合わせ内容と、プライバシーポリシーへの同意をご確認ください。',
+      verification: '確認が完了しませんでした。少し待ってから、もう一度「送信する」を押してください。',
+      unavailable: 'ただいまフォームを準備中です。お手数ですが、少し時間をおいてお試しください。',
+      send: '送信できませんでした。お手数ですが、少し時間をおいてもう一度お試しください。',
+    },
     diagnosisTitle: 'まず7層診断を試してみませんか？',
     diagnosisBody: '診断結果をお問い合わせに添付すると、より具体的なアドバイスができます。',
     diagnosisLink: '無料診断を試す →',
@@ -63,15 +71,36 @@ const copy = {
     email: 'Email address *',
     company: 'Organization / Affiliation (optional)', companyPlaceholder: 'University, company, media, or organization',
     message: 'Message *', messagePlaceholder: 'Please tell us about your inquiry, project, or proposed collaboration.',
-    submit: 'Open email draft →', required: '* Required fields',
-    sentTitle: 'Your email application has opened',
-    sentBody: 'Your inquiry has been placed in a new email draft. Please review it and send the email from your application.',
+    agreeBefore: 'I agree to the ', agreeLink: 'privacy policy', agreeAfter: ' *',
+    submit: 'Send inquiry →', sending: 'Sending…', required: '* Required fields',
+    sentTitle: 'Your inquiry has been sent',
+    sentBody: 'Thank you for contacting us. A confirmation email is on its way. We usually reply within two to three business days; if it does not arrive, please check your spam folder.',
     back: 'Return to the form',
+    errors: {
+      invalid: 'Please check your name, email address and message, and agree to the privacy policy.',
+      verification: 'The spam check did not finish. Please wait a moment and press Send again.',
+      unavailable: 'The form is being set up. Please try again a little later.',
+      send: 'Your inquiry could not be sent. Please try again a little later.',
+    },
     diagnosisTitle: 'Looking for the Japanese self-diagnosis tool?',
     diagnosisBody: 'The current seven-layer self-diagnosis is available in Japanese.',
     diagnosisLink: 'Open the diagnosis →',
   },
 } as const
+
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''
+
+type TurnstileApi = {
+  render: (element: HTMLElement, options: Record<string, unknown>) => string
+  reset: (widgetId?: string) => void
+  remove: (widgetId: string) => void
+}
+
+declare global {
+  interface Window { turnstile?: TurnstileApi }
+}
+
+type ErrorKey = keyof (typeof copy)['ja']['errors']
 
 export default function ContactPage() {
   const [language, setLanguage] = useState<PageLanguage>('ja')
@@ -80,20 +109,67 @@ export default function ContactPage() {
   const [company, setCompany] = useState('')
   const [type, setType] = useState('')
   const [message, setMessage] = useState('')
+  const [agree, setAgree] = useState(false)
+  const [website, setWebsite] = useState('')
+  const [token, setToken] = useState('')
+  const [scriptReady, setScriptReady] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState<ErrorKey | ''>('')
   const [sent, setSent] = useState(false)
+  const widgetRef = useRef<HTMLDivElement>(null)
+  const widgetId = useRef<string | null>(null)
   const t = copy[language]
 
-  const handleSubmit = () => {
-    if (!name || !email || !message) return
-    const selectedType = t.types.find(([key]) => key === type)?.[1] || (language === 'ja' ? '未選択' : 'Not selected')
-    const body = language === 'ja'
-      ? `【お名前】${name}\n【メール】${email}\n【会社・店舗名】${company || '未入力'}\n【お問い合わせ種別】${selectedType}\n\n【お問い合わせ内容】\n${message}\n\n---\nkansei.info お問い合わせフォームより`
-      : `Name: ${name}\nEmail: ${email}\nOrganization / Affiliation: ${company || 'Not provided'}\nType of inquiry: ${selectedType}\n\nMessage:\n${message}\n\n---\nSent from the kansei.info international inquiry form`
-    const subject = language === 'ja'
-      ? `【kansei.info】${name}様よりお問い合わせ`
-      : `[kansei.info] International inquiry from ${name}`
-    window.location.href = `mailto:mitfujii@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setSent(true)
+  const renderWidget = useCallback(() => {
+    if (!window.turnstile || !widgetRef.current || widgetId.current || !TURNSTILE_SITE_KEY) return
+    widgetId.current = window.turnstile.render(widgetRef.current, {
+      sitekey: TURNSTILE_SITE_KEY,
+      language: language === 'ja' ? 'ja' : 'en',
+      callback: (value: string) => setToken(value),
+      'expired-callback': () => setToken(''),
+      'error-callback': () => setToken(''),
+    })
+  }, [language])
+
+  // The widget is drawn once per visit to the form; switching language or
+  // returning from the sent screen draws it again.
+  useEffect(() => {
+    if (sent || !scriptReady) return
+    renderWidget()
+    return () => {
+      if (widgetId.current && window.turnstile) window.turnstile.remove(widgetId.current)
+      widgetId.current = null
+      setToken('')
+    }
+  }, [sent, scriptReady, renderWidget])
+
+  const canSubmit = Boolean(name && email && message && agree && token && !sending)
+
+  const handleSubmit = async () => {
+    if (!canSubmit) return
+    setSending(true)
+    setError('')
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ language, type, name, email, company, message, agree, website, token }),
+      })
+      if (response.ok) {
+        setSent(true)
+        setName(''); setEmail(''); setCompany(''); setType(''); setMessage(''); setAgree(false)
+        return
+      }
+      const result = await response.json().catch(() => ({})) as { error?: string }
+      const key = (result.error && result.error in t.errors ? result.error : 'send') as ErrorKey
+      setError(key)
+      if (widgetId.current && window.turnstile) window.turnstile.reset(widgetId.current)
+      setToken('')
+    } catch {
+      setError('send')
+    } finally {
+      setSending(false)
+    }
   }
 
   if (sent) {
@@ -112,6 +188,11 @@ export default function ContactPage() {
 
   return (
     <>
+      <Script
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+        strategy="afterInteractive"
+        onReady={() => setScriptReady(true)}
+      />
       <LanguageSwitch onLanguageChange={setLanguage} />
       <div lang={language}>
         <div className="page-hero contact-hero">
@@ -147,14 +228,25 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div><label className="contact-field-label" htmlFor="contact-name">{t.name}</label><input id="contact-name" type="text" value={name} onChange={event => setName(event.target.value)} placeholder={t.namePlaceholder} /></div>
-              <div><label className="contact-field-label" htmlFor="contact-email">{t.email}</label><input id="contact-email" type="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="example@email.com" /></div>
-              <div><label className="contact-field-label" htmlFor="contact-company">{t.company}</label><input id="contact-company" type="text" value={company} onChange={event => setCompany(event.target.value)} placeholder={t.companyPlaceholder} /></div>
-              <div><label className="contact-field-label" htmlFor="contact-message">{t.message}</label><textarea id="contact-message" value={message} onChange={event => setMessage(event.target.value)} placeholder={t.messagePlaceholder} rows={5} /></div>
+              <div><label className="contact-field-label" htmlFor="contact-name">{t.name}</label><input id="contact-name" type="text" value={name} onChange={event => setName(event.target.value)} placeholder={t.namePlaceholder} maxLength={100} autoComplete="name" /></div>
+              <div><label className="contact-field-label" htmlFor="contact-email">{t.email}</label><input id="contact-email" type="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="example@email.com" maxLength={200} autoComplete="email" /></div>
+              <div><label className="contact-field-label" htmlFor="contact-company">{t.company}</label><input id="contact-company" type="text" value={company} onChange={event => setCompany(event.target.value)} placeholder={t.companyPlaceholder} maxLength={200} autoComplete="organization" /></div>
+              <div><label className="contact-field-label" htmlFor="contact-message">{t.message}</label><textarea id="contact-message" value={message} onChange={event => setMessage(event.target.value)} placeholder={t.messagePlaceholder} rows={5} maxLength={5000} /></div>
+              <div className="contact-honeypot" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input id="contact-website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={event => setWebsite(event.target.value)} />
+              </div>
+              <label className="contact-agree">
+                <input type="checkbox" checked={agree} onChange={event => setAgree(event.target.checked)} />
+                <span>{t.agreeBefore}<Link href="/privacy" target="_blank">{t.agreeLink}</Link>{t.agreeAfter}</span>
+              </label>
+              <div ref={widgetRef} className="contact-turnstile" />
             </div>
 
+            {error && <p className="contact-error" role="alert">{t.errors[error]}</p>}
+
             <div className="contact-submit-row">
-              <button type="button" onClick={handleSubmit} disabled={!name || !email || !message}>{t.submit}</button>
+              <button type="button" onClick={handleSubmit} disabled={!canSubmit}>{sending ? t.sending : t.submit}</button>
               <span>{t.required}</span>
             </div>
           </section>

@@ -572,9 +572,15 @@
 </url>
 <url>
 <loc>https://kansei.info/contact</loc>
-<lastmod>2026-06-04T04:54:58.248Z</lastmod>
+<lastmod>2026-12-13T00:00:00.000Z</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.8</priority>
+</url>
+<url>
+<loc>https://kansei.info/privacy</loc>
+<lastmod>2026-12-13T00:00:00.000Z</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.3</priority>
 </url>
 <url>
 <loc>https://kansei.info/diagnosis</loc>

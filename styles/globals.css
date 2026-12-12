@@ -458,6 +458,23 @@ html[data-page-lang='en'] .lang-ja { display: none; }
 .contact-submit-row button { padding: 12px 28px; border-radius: var(--radius-sm); background: var(--color-text); color: var(--color-text-inv); font-size: 14px; font-weight: 500; }
 .contact-submit-row button:disabled { cursor: not-allowed; background: var(--color-border); color: var(--color-text-muted); }
 .contact-submit-row span { color: var(--color-text-muted); font-size: 12px; }
+.contact-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact-agree { display: flex; gap: 10px; align-items: center; color: var(--color-text-sub); font-size: 13px; cursor: pointer; }
+.contact-fields .contact-agree input { width: 18px; height: 18px; margin: 0; padding: 0; flex-shrink: 0; accent-color: var(--color-gold); }
+.contact-form-en .contact-fields .contact-agree input { accent-color: var(--color-en); }
+.contact-agree a { color: var(--color-gold); text-decoration: underline; text-underline-offset: 3px; }
+.contact-form-en .contact-agree a { color: var(--color-en); }
+.contact-turnstile { min-height: 65px; }
+.contact-error { margin-bottom: 16px; padding: 10px 14px; border-left: 3px solid #C2410C; background: #FFF7ED; color: #9A3412; font-size: 13px; line-height: 1.7; }
+.footer-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 16px; font-size: 12px; }
+.footer-links a { color: var(--color-text-sub); }
+.footer-links a:hover { color: var(--color-gold); }
+.privacy-body h2 { margin: 40px 0 12px; font-size: 16px; font-weight: 500; }
+.privacy-body section:first-child h2 { margin-top: 0; }
+.privacy-body p, .privacy-body li { color: var(--color-text-sub); font-size: 14px; line-height: 1.9; }
+.privacy-body ul { padding-left: 1.4em; list-style: disc; }
+.privacy-body a { color: var(--color-gold); text-decoration: underline; text-underline-offset: 3px; }
+.privacy-updated { margin-top: 48px; color: var(--color-text-muted); font-size: 12px; }
 .contact-diagnosis { margin-top: 40px; padding: 24px; display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg-alt); }
 .contact-diagnosis h2 { margin-bottom: 4px; font-size: 14px; font-weight: 500; }
 .contact-diagnosis p { color: var(--color-text-sub); font-size: 13px; }

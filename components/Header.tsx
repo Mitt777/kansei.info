@@ -13,6 +13,7 @@ const navItems = [
   { href: '/books',      label: 'Books',      labelJa: '書籍' },
   { href: '/about',      label: 'About',      labelJa: '著者' },
   ...(PUBLIC_MODE ? [{ href: '/press', label: 'Press', labelJa: '報道' }] : []),
+  { href: '/contact',    label: 'Contact',    labelJa: '問合せ' },
   { href: '/en',         label: 'EN',         labelJa: '' },
 ]
 

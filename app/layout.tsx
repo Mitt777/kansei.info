@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import '@/styles/globals.css'
+import Link from 'next/link'
 import Header from '@/components/Header'
 
 export const metadata: Metadata = {
@@ -70,6 +71,10 @@ export default function RootLayout({
             <p style={{ marginTop: '8px', fontSize: '12px' }}>
               世界観マーケティング · Atmospheric UX · Pre-Meaning · HCI Research · Fieldwork · Books
             </p>
+            <nav className="footer-links" aria-label="Footer">
+              <Link href="/contact">お問い合わせ / Contact</Link>
+              <Link href="/privacy">プライバシーポリシー / Privacy</Link>
+            </nav>
           </div>
         </footer>
       </body>
