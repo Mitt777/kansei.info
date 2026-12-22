@@ -74,7 +74,27 @@ export default function SeoToGeoBookPage() {
         <section style={{ padding: "0 0 92px" }}>
           <div className="container" style={{ maxWidth: 980 }}>
             <p className="eyebrow">Chapter Archive</p>
-            <h2 style={{ marginTop: 12 }}>章別アーカイブ</h2>
+            <h2 style={{ marginTop: 12 }}>各章の冒頭</h2>
+            <aside
+              style={{
+                borderTop: "1px solid var(--color-border)",
+                borderBottom: "1px solid var(--color-border)",
+                marginTop: 26,
+                padding: "26px 0",
+              }}
+            >
+              <p style={{ color: "var(--color-muted)", lineHeight: 2 }}>
+                このサイトでは、各章の冒頭だけを公開しています。続きは、Kindle版でお読みいただけます。
+              </p>
+              <a
+                href={seoToGeoBook.amazonUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ display: "inline-block", marginTop: 12, color: "var(--color-accent)", textDecoration: "underline" }}
+              >
+                AmazonでKindle版を見る →
+              </a>
+            </aside>
             <div
               style={{
                 display: "grid",
@@ -103,7 +123,7 @@ export default function SeoToGeoBookPage() {
                     {chapter.description}
                   </p>
                   <span style={{ display: "inline-block", marginTop: 18, color: "var(--color-accent)" }}>
-                    章を読む →
+                    冒頭を読む →
                   </span>
                 </Link>
               ))}

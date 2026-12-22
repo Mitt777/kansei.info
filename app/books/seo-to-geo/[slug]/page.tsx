@@ -115,6 +115,27 @@ export default function SeoToGeoChapterPage({ params }: Props) {
               })}
             </div>
 
+            <aside
+              style={{
+                borderTop: "1px solid var(--color-border)",
+                borderBottom: "1px solid var(--color-border)",
+                marginTop: 44,
+                padding: "26px 0",
+              }}
+            >
+              <p style={{ color: "var(--color-muted)", lineHeight: 2 }}>
+                ここまでは、この章の冒頭です。続きは、Kindle版でお読みいただけます。
+              </p>
+              <a
+                href={seoToGeoBook.amazonUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ display: "inline-block", marginTop: 12, color: "var(--color-accent)", textDecoration: "underline" }}
+              >
+                AmazonでKindle版を見る →
+              </a>
+            </aside>
+
             {chapter.slug === "chapter-7" && (
               <aside
                 style={{
