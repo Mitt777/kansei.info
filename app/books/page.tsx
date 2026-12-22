@@ -35,7 +35,7 @@ const jpBooks = [
     title: "SEOの終わり、GEOの始まり",
     description:
       "検索順位の時代から、AIに理解される時代へ。SEO史、Google Maps、口コミ、SNS、生成AI推薦をつなぐGEO知識アーカイブ。",
-    meta: "章別全文公開 / 日本語",
+    meta: "各章の冒頭を公開 / Kindle出版済",
     tags: ["GEO", "知識OS", "AI検索", "実体と情報の一致"],
   },
   {

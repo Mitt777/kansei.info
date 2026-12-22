@@ -181,7 +181,7 @@ AI
             ))}
           </div>
           <p style={{ marginTop: 24 }}>
-            <Link href="/books/seo-to-geo/chapter-12">GEOチェックリストを読む →</Link>
+            <Link href="/books/seo-to-geo/chapter-12">GEOチェックリストの章（冒頭）→</Link>
           </p>
         </div>
       </section>
